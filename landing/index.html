@@ -355,6 +355,14 @@
     .trial.setup { background: #E9F9EF; color: #15803D; margin-top: 10px; }
     .trial .i { width: 18px; height: 18px; }
     .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .plans.p5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-inline: calc(50% - min(660px, 50vw - 24px)); }
+    .plans.p5 .plan { padding: 26px 18px 20px; }
+    .plans.p5 .price .val { font-size: 38px; }
+    .plan-tag.novo { background: #16A34A; }
+    .plans.p5 .ancora-ganho { white-space: normal; max-width: 100%; }
+    @media (max-width: 1320px) { .plans.p5 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; margin-inline: 0; } }
+    @media (max-width: 1040px) { .plans.p5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .plans.p5 { grid-template-columns: 1fr; } }
     .plan { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
     .plan.hl { border: 1.5px solid var(--brand); box-shadow: 0 24px 50px -24px rgba(255,85,0,.45); }
     .plan-tag { position: absolute; top: -12px; left: 22px; padding: 4px 10px; border-radius: 8px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 600; }
@@ -597,7 +605,40 @@
     .chips-pick input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
     .pick-err { display: none; margin-top: 6px; font-size: 12.5px; color: #DC2626; }
     .pick.invalid .pick-err { display: block; }
-    .sign-resumo { margin-top: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--subtle); overflow: hidden; }
+    /* formulário em 2 passos */
+    .sign-passos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 22px; }
+    .sign-passos i { height: 4px; border-radius: 999px; background: var(--line-2); transition: background .3s; }
+    .sign-passos i.on { background: var(--brand); }
+    .sign-passo[hidden] { display: none; }
+    .sign-passo .sign-fine { margin-top: 14px; }
+    .sign-voltar { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .sign-voltar:hover { color: var(--ink); }
+    .sign-voltar .i { width: 16px; height: 16px; transform: rotate(180deg); }
+    .sign-h2-passo { font-size: clamp(26px, 2.6vw, 34px) !important; margin: 0 0 4px !important; }
+    #signPasso2 .pick { margin-top: 20px; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: var(--subtle); border: 1px solid var(--line); }
+    .seg.seg3 { grid-template-columns: repeat(3, 1fr); }
+    .seg label { cursor: pointer; min-width: 0; }
+    .seg input { position: absolute; opacity: 0; pointer-events: none; }
+    .seg span { display: flex; align-items: center; justify-content: center; gap: 5px; height: 40px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; white-space: nowrap; }
+    .seg span small { font-size: 11.5px; font-weight: 700; color: #4ADE80; }
+    .seg input:checked + span { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+    .seg input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 1px; }
+    .sel { position: relative; }
+    .sel::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+    .sel select { width: 100%; height: 50px; padding: 0 40px 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); appearance: none; -webkit-appearance: none; cursor: pointer; }
+    .sel select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(255,85,0,.12); }
+    .sel select:invalid, .sel select:has(option[value=""]:checked) { color: var(--muted); }
+    .sel option, .sel optgroup { background: var(--surface); color: var(--ink); }
+    .pick.invalid .sel select { border-color: #DC2626; }
+    .pick legend label { cursor: pointer; }
+    .adic-det { margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; }
+    .adic-det summary { display: flex; align-items: center; gap: 4px; padding: 14px 16px; list-style: none; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .adic-det summary::-webkit-details-marker { display: none; }
+    .adic-det summary::after { content: "+"; margin-left: auto; font-size: 20px; font-weight: 400; line-height: 1; color: var(--muted); }
+    .adic-det[open] summary::after { content: "−"; }
+    .adic-det .adic-pick, .adic-det .adic-vazio { padding: 0 12px 12px; }
+    .sign-resumo { margin-top: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--subtle); overflow: hidden; }
     .sign-total { padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
     .sign-total b { font-size: 21px; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; text-align: right; }
     .sign-total b s { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
@@ -1991,8 +2032,9 @@
           <span>Comparar com o plano</span>
           <select id="cPlano">
             <option value="Essencial" data-preco="99.90">Essencial · R$ 99,90/mês</option>
-            <option value="Gourmet" data-preco="169.90" selected>Gourmet · R$ 169,90/mês</option>
-            <option value="Express" data-preco="169.90">Express · R$ 169,90/mês</option>
+            <option value="Gourmet" data-preco="119.90" selected>Gourmet · R$ 119,90/mês</option>
+            <option value="Express" data-preco="119.90">Express · R$ 119,90/mês</option>
+            <option value="Pro" data-preco="139.90">Pro · R$ 139,90/mês</option>
             <option value="Enterprise" data-preco="189.90">Enterprise · R$ 189,90/mês</option>
           </select>
         </label>
@@ -2009,7 +2051,7 @@
         </div>
         <div class="calc-linha bom">
           <span>Huga Huga <small id="cPlanoNome">Gourmet</small></span>
-          <b id="cNosso">R$ 169,90</b>
+          <b id="cNosso">R$ 119,90</b>
         </div>
         <div class="calc-economia">
           <small>Fica no seu bolso</small>
@@ -2039,7 +2081,7 @@
       <p class="pay-note">Os planos semestral e anual são pagos à vista no <b>cartão de crédito</b>, <b>PIX</b> ou <b>boleto</b>. Cancele quando quiser: devolvemos os meses não usados.</p>
     </div>
 
-    <div class="plans reveal">
+    <div class="plans p5 reveal">
       <div class="plan hl">
         <span class="plan-tag">Mais completo</span>
         <h3>Enterprise</h3>
@@ -2067,16 +2109,40 @@
       </div>
 
       <div class="plan">
-        <h3>Gourmet</h3>
-        <p class="plan-desc">Para restaurantes com salão, mesas com QR Code e garçom digital.</p>
-        <div class="price" data-m="169,90" data-a="144,90" data-y="1.738,80" data-s="300" data-sm="152,90" data-st="917,40" data-ss="102">
-          <div class="price-line"><span class="cur">R$</span><b class="val">169,90</b><span class="per">/mês</span></div>
-          <p class="price-sub">ou <b>R$ 144,90/mês</b> no anual<br>R$ 1.738,80 por ano</p>
-          <span class="save-chip">Economize até R$ 300 por ano</span>
+        <span class="plan-tag novo">Novo</span>
+        <h3>Pro</h3>
+        <p class="plan-desc">Salão e delivery completos: mesas com QR Code, garçom e entregador.</p>
+        <div class="price" data-m="139,90" data-a="118,90" data-y="1.426,80" data-s="252" data-sm="125,90" data-st="755,40" data-ss="84">
+          <div class="price-line"><span class="cur">R$</span><b class="val">139,90</b><span class="per">/mês</span></div>
+          <p class="price-sub">ou <b>R$ 118,90/mês</b> no anual<br>R$ 1.426,80 por ano</p>
+          <span class="save-chip">Economize até R$ 252 por ano</span>
         </div>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li><svg class="i"><use href="#i-check"/></svg>WhatsApp automático e bot</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
+        </ul>
+        <div class="plan-ctas">
+          <a href="#planos" data-plan="Pro" class="btn btn-line buy">Assinar o Pro</a>
+          <a href="#planos" class="link-trial" data-trial="Pro">Começar teste grátis</a>
+        </div>
+      </div>
+
+      <div class="plan">
+        <h3>Gourmet</h3>
+        <p class="plan-desc">Para restaurantes com salão, mesas com QR Code e garçom digital.</p>
+        <div class="price" data-m="119,90" data-a="101,90" data-y="1.222,80" data-s="216" data-sm="107,90" data-st="647,40" data-ss="72">
+          <div class="price-line"><span class="cur">R$</span><b class="val">119,90</b><span class="per">/mês</span></div>
+          <p class="price-sub">ou <b>R$ 101,90/mês</b> no anual<br>R$ 1.222,80 por ano</p>
+          <span class="save-chip">Economize até R$ 216 por ano</span>
+        </div>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
+        <ul class="mods">
+          <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
           <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
           <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
@@ -2090,14 +2156,15 @@
       <div class="plan">
         <h3>Express</h3>
         <p class="plan-desc">Para delivery com gestão de motoboys e controle de entregas.</p>
-        <div class="price" data-m="169,90" data-a="144,90" data-y="1.738,80" data-s="300" data-sm="152,90" data-st="917,40" data-ss="102">
-          <div class="price-line"><span class="cur">R$</span><b class="val">169,90</b><span class="per">/mês</span></div>
-          <p class="price-sub">ou <b>R$ 144,90/mês</b> no anual<br>R$ 1.738,80 por ano</p>
-          <span class="save-chip">Economize até R$ 300 por ano</span>
+        <div class="price" data-m="119,90" data-a="101,90" data-y="1.222,80" data-s="216" data-sm="107,90" data-st="647,40" data-ss="72">
+          <div class="price-line"><span class="cur">R$</span><b class="val">119,90</b><span class="per">/mês</span></div>
+          <p class="price-sub">ou <b>R$ 101,90/mês</b> no anual<br>R$ 1.222,80 por ano</p>
+          <span class="save-chip">Economize até R$ 216 por ano</span>
         </div>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li><svg class="i"><use href="#i-check"/></svg>WhatsApp automático e bot</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
           <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema de QR Code de mesa e garçom</li>
           <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
@@ -2116,7 +2183,7 @@
           <p class="price-sub">ou <b>R$ 84,90/mês</b> no anual<br>R$ 1.018,80 por ano</p>
           <span class="save-chip">Economize até R$ 180 por ano</span>
         </div>
-        <p class="plan-note"><b>Sem WhatsApp automático.</b> Quer notificações + bot 24h? Adicione por <b>+ R$ 69,90/mês</b>.</p>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
           <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
@@ -2141,7 +2208,7 @@
       <ul class="addons-list">
       <li>
         <span class="addon-ico"><svg class="i"><use href="#i-chat"/></svg></span>
-        <span class="addon-txt"><b>WhatsApp automático e bot 24h</b><small>Para o plano Essencial</small></span>
+        <span class="addon-txt"><b>WhatsApp automático e bot 24h</b><small>Para qualquer plano · já incluso no Enterprise</small></span>
         <span class="addon-val" data-m="69,90" data-sm="62,90" data-a="59,40">+ R$ <b>69,90</b>/mês</span>
       </li>
       <li>
@@ -2453,77 +2520,93 @@
 
     <form class="sign-form" id="signForm" novalidate>
       <input type="text" name="site_url" id="fSiteUrl" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <span class="kicker" id="signKicker">Teste grátis por 7 dias · implementação grátis</span>
-      <h2 id="signTitle">Pronto para <span class="brand-c">vender mais</span> no automático?</h2>
-      <p class="lead" id="signLead">Preencha seus dados e nossa equipe entra em contato para ativar sua loja. A gente configura tudo para você.</p>
 
-      <div class="field"><input id="fNome" name="nome" placeholder=" " autocomplete="name" required><label for="fNome">Seu nome</label><p class="err">Informe seu nome.</p></div>
-      <div class="field"><input id="fLoja" name="loja" placeholder=" " autocomplete="organization" required><label for="fLoja">Nome do restaurante</label><p class="err">Informe o nome do restaurante.</p></div>
-      <div class="row2">
-        <div class="field"><input id="fZap" name="zap" placeholder=" " inputmode="tel" autocomplete="tel" required><label for="fZap">DDD + telefone</label><p class="err">Informe um WhatsApp válido com DDD.</p></div>
-        <div class="field"><input id="fMail" name="email" type="email" placeholder=" " autocomplete="email"><label for="fMail">E-mail (opcional)</label><p class="err">E-mail inválido.</p></div>
-      </div>
+      <div class="sign-passos" aria-hidden="true"><i class="on"></i><i id="passoBarra2"></i></div>
 
-      <fieldset class="pick">
-        <legend>Como você quer começar?</legend>
-        <div class="chips-pick">
-          <label><input type="radio" name="inicio" value="teste"><span>Teste grátis de 7 dias <small>sem cartão</small></span></label>
-          <label><input type="radio" name="inicio" value="contratar" checked><span>Assinar agora <small>ativação em 24h</small></span></label>
+      <!-- Passo 1: só os dados de contato -->
+      <section class="sign-passo" id="signPasso1">
+        <span class="kicker" id="signKicker">Teste grátis por 7 dias · implementação grátis</span>
+        <h2 id="signTitle">Pronto para <span class="brand-c">vender mais</span> no automático?</h2>
+        <p class="lead" id="signLead">Preencha seus dados e nossa equipe entra em contato para ativar sua loja. A gente configura tudo para você.</p>
+
+        <div class="field"><input id="fNome" name="nome" placeholder=" " autocomplete="name" required><label for="fNome">Seu nome</label><p class="err">Informe seu nome.</p></div>
+        <div class="field"><input id="fLoja" name="loja" placeholder=" " autocomplete="organization" required><label for="fLoja">Nome do restaurante</label><p class="err">Informe o nome do restaurante.</p></div>
+        <div class="row2">
+          <div class="field"><input id="fZap" name="zap" placeholder=" " inputmode="tel" autocomplete="tel" required><label for="fZap">DDD + telefone</label><p class="err">Informe um WhatsApp válido com DDD.</p></div>
+          <div class="field"><input id="fMail" name="email" type="email" placeholder=" " autocomplete="email"><label for="fMail">E-mail (opcional)</label><p class="err">E-mail inválido.</p></div>
         </div>
-      </fieldset>
 
-      <fieldset class="pick" id="pickPlano">
-        <legend>Plano</legend>
-        <div class="plano-grupo">
-          <small>Delivery e salão</small>
-          <div class="chips-pick c4">
-            <label><input type="radio" name="plano" value="Enterprise" checked><span>Enterprise <small>R$ 189,90</small></span></label>
-            <label><input type="radio" name="plano" value="Gourmet"><span>Gourmet <small>R$ 169,90</small></span></label>
-            <label><input type="radio" name="plano" value="Express"><span>Express <small>R$ 169,90</small></span></label>
-            <label><input type="radio" name="plano" value="Essencial"><span>Essencial <small>R$ 99,90</small></span></label>
+        <button type="button" class="btn btn-brand sign-submit" id="signContinuar">Continuar <svg class="i"><use href="#i-arrow"/></svg></button>
+        <p class="sign-fine">Passo 1 de 2 · sem cartão de crédito</p>
+      </section>
+
+      <!-- Passo 2: plano, cobrança, adicionais e cupom -->
+      <section class="sign-passo" id="signPasso2" hidden>
+        <button type="button" class="sign-voltar" id="signVoltar"><svg class="i"><use href="#i-arrow"/></svg> Voltar</button>
+        <h2 class="sign-h2-passo">Monte seu plano</h2>
+
+        <fieldset class="pick">
+          <legend>Como você quer começar?</legend>
+          <div class="seg">
+            <label><input type="radio" name="inicio" value="teste"><span>Teste grátis de 7 dias</span></label>
+            <label><input type="radio" name="inicio" value="contratar" checked><span>Assinar agora</span></label>
           </div>
-        </div>
-        <div class="plano-grupo">
-          <small>Só autoatendimento</small>
-          <div class="chips-pick c3">
-            <label><input type="radio" name="plano" value="Tablet + Totem"><span>Tablet + Totem <small>R$ 149,90</small></span></label>
-            <label><input type="radio" name="plano" value="Totem"><span>Totem <small>R$ 99,90</small></span></label>
-            <label><input type="radio" name="plano" value="Tablet"><span>Tablet <small>R$ 79,90</small></span></label>
+        </fieldset>
+
+        <fieldset class="pick" id="pickPlano">
+          <legend><label for="fPlano">Plano</label></legend>
+          <div class="sel">
+            <select id="fPlano" name="plano">
+              <optgroup label="Delivery e salão">
+                <option value="Enterprise" selected>Enterprise · R$ 189,90/mês</option>
+                <option value="Pro">Pro · R$ 139,90/mês</option>
+                <option value="Gourmet">Gourmet · R$ 119,90/mês</option>
+                <option value="Express">Express · R$ 119,90/mês</option>
+                <option value="Essencial">Essencial · R$ 99,90/mês</option>
+              </optgroup>
+              <optgroup label="Só autoatendimento">
+                <option value="Tablet + Totem">Tablet + Totem · R$ 149,90/mês</option>
+                <option value="Totem">Totem · R$ 99,90/mês</option>
+                <option value="Tablet">Tablet · R$ 79,90/mês</option>
+              </optgroup>
+            </select>
           </div>
-        </div>
-        <p class="pick-err">Escolha um plano.</p>
-      </fieldset>
+          <p class="pick-err">Escolha um plano.</p>
+        </fieldset>
 
-      <fieldset class="pick" id="pickAdicionais">
-        <legend>Adicionais <span class="pick-opc">opcional</span></legend>
-        <div class="adic-pick">
-          <label data-adic="whatsapp"><input type="checkbox" name="adicional" value="whatsapp"><span class="adic-box"></span><span class="adic-txt"><b>WhatsApp automático e bot 24h</b><small>Mensagens em cada etapa do pedido</small></span><em data-preco>+ R$ 69,90</em></label>
-          <label data-adic="tablet"><input type="checkbox" name="adicional" value="tablet"><span class="adic-box"></span><span class="adic-txt"><b>Tablet na mesa</b><small>Tablets ilimitados</small></span><em data-preco>+ R$ 39,90</em></label>
-          <label data-adic="totem"><input type="checkbox" name="adicional" value="totem"><span class="adic-box"></span><span class="adic-txt"><b>Totem de autoatendimento</b><small>Totens ilimitados, Pix na tela</small></span><em data-preco>+ R$ 59,90</em></label>
-        </div>
-        <p class="adic-vazio" id="adicVazio" hidden>Para ter tablet e totem juntos, escolha o plano Tablet + Totem.</p>
-      </fieldset>
+        <fieldset class="pick">
+          <legend>Forma de cobrança</legend>
+          <div class="seg seg3">
+            <label><input type="radio" name="cobranca" value="Mensal" checked><span>Mensal</span></label>
+            <label><input type="radio" name="cobranca" value="Semestral"><span>Semestral <small>-10%</small></span></label>
+            <label><input type="radio" name="cobranca" value="Anual"><span>Anual <small>-15%</small></span></label>
+          </div>
+        </fieldset>
 
-      <fieldset class="pick">
-        <legend>Forma de cobrança</legend>
-        <div class="chips-pick c3">
-          <label><input type="radio" name="cobranca" value="Mensal" checked><span>Mensal <small>sem fidelidade</small></span></label>
-          <label><input type="radio" name="cobranca" value="Semestral"><span>Semestral <small>economize 10%</small></span></label>
-          <label><input type="radio" name="cobranca" value="Anual"><span>Anual <small>economize 15%</small></span></label>
-        </div>
-      </fieldset>
+        <fieldset class="pick" id="pickPedidos">
+          <legend><label for="fPedidos">Pedidos por dia</label></legend>
+          <div class="sel">
+            <select id="fPedidos" name="pedidos">
+              <option value="" selected disabled>Escolha uma opção</option>
+              <option value="Vai inaugurar">Vai inaugurar</option>
+              <option value="1 a 15">1 a 15</option>
+              <option value="16 a 30">16 a 30</option>
+              <option value="31 a 50">31 a 50</option>
+              <option value="+50">Mais de 50</option>
+            </select>
+          </div>
+          <p class="pick-err">Escolha uma opção.</p>
+        </fieldset>
 
-      <fieldset class="pick" id="pickPedidos">
-        <legend>Número de pedidos por dia</legend>
-        <div class="chips-pick c5">
-          <label><input type="radio" name="pedidos" value="Vai inaugurar"><span>Vai inaugurar</span></label>
-          <label><input type="radio" name="pedidos" value="1 a 15"><span>1 a 15</span></label>
-          <label><input type="radio" name="pedidos" value="16 a 30"><span>16 a 30</span></label>
-          <label><input type="radio" name="pedidos" value="31 a 50"><span>31 a 50</span></label>
-          <label><input type="radio" name="pedidos" value="+50"><span>+50</span></label>
-        </div>
-        <p class="pick-err">Escolha uma opção.</p>
-      </fieldset>
+        <details class="adic-det" id="pickAdicionais">
+          <summary>Adicionais <span class="pick-opc">opcional · tablet na mesa, totem</span></summary>
+          <div class="adic-pick">
+            <label data-adic="whatsapp"><input type="checkbox" name="adicional" value="whatsapp"><span class="adic-box"></span><span class="adic-txt"><b>WhatsApp automático e bot 24h</b><small>Mensagens em cada etapa do pedido</small></span><em data-preco>+ R$ 69,90</em></label>
+            <label data-adic="tablet"><input type="checkbox" name="adicional" value="tablet"><span class="adic-box"></span><span class="adic-txt"><b>Tablet na mesa</b><small>Tablets ilimitados</small></span><em data-preco>+ R$ 39,90</em></label>
+            <label data-adic="totem"><input type="checkbox" name="adicional" value="totem"><span class="adic-box"></span><span class="adic-txt"><b>Totem de autoatendimento</b><small>Totens ilimitados, Pix na tela</small></span><em data-preco>+ R$ 59,90</em></label>
+          </div>
+          <p class="adic-vazio" id="adicVazio" hidden>Para ter tablet e totem juntos, escolha o plano Tablet + Totem.</p>
+        </details>
 
       <div class="sign-resumo">
         <div class="sign-total" aria-live="polite">
@@ -2553,6 +2636,7 @@
       <p class="send-err" id="sendErr" role="alert" hidden><span id="sendErrTxt"></span> <a href="mailto:contato.hugahuga@gmail.com">ou mande um e-mail para contato.hugahuga@gmail.com</a></p>
       <button type="submit" class="btn btn-brand sign-submit"><span id="signBtn">Assinar agora</span> <svg class="i"><use href="#i-arrow"/></svg></button>
       <p class="sign-fine">Ao enviar, nossa equipe entra em contato pelo telefone ou e-mail informado. Sem cartão de crédito agora.</p>
+      </section>
     </form>
 
     <div class="sign-done" id="signDone" role="status">
@@ -2900,14 +2984,52 @@
   const signDone = document.getElementById('signDone');
   const PRICES = {
     Essencial:  { m: '99,90',  sm: '89,90',  st: '539,40',   a: '84,90',  y: '1.018,80' },
-    Gourmet:    { m: '169,90', sm: '152,90', st: '917,40',   a: '144,90', y: '1.738,80' },
-    Express:    { m: '169,90', sm: '152,90', st: '917,40',   a: '144,90', y: '1.738,80' },
+    Pro:        { m: '139,90', sm: '125,90', st: '755,40',   a: '118,90', y: '1.426,80' },
+    Gourmet:    { m: '119,90', sm: '107,90', st: '647,40',   a: '101,90', y: '1.222,80' },
+    Express:    { m: '119,90', sm: '107,90', st: '647,40',   a: '101,90', y: '1.222,80' },
     Enterprise: { m: '189,90', sm: '170,90', st: '1.025,40', a: '161,40', y: '1.936,80' },
     'Tablet':         { m: '79,90', sm: '71,90', st: '431,40', a: '67,90', y: '814,80' },
     'Totem':          { m: '99,90', sm: '89,90', st: '539,40', a: '84,90', y: '1.018,80' },
     'Tablet + Totem': { m: '149,90', sm: '134,90', st: '809,40', a: '127,40', y: '1.528,80' },
   };
-  const val = name => (signForm.querySelector('input[name="' + name + '"]:checked') || {}).value;
+  // funciona com grupo de rádios e com select
+  const val = name => { const e = signForm.elements[name]; return (e && e.value) || undefined; };
+
+  // ── 2 passos: 1) dados de contato  2) plano, cobrança e cupom ──
+  const passo1 = document.getElementById('signPasso1');
+  const passo2 = document.getElementById('signPasso2');
+  function irParaPasso(n) {
+    passo1.hidden = n !== 1;
+    passo2.hidden = n !== 2;
+    document.getElementById('passoBarra2').classList.toggle('on', n === 2);
+    const main = signForm.closest('.sign-main');
+    if (main) main.scrollTop = 0;
+    if (n === 2) setTimeout(() => document.getElementById('fPlano').focus({ preventScroll: true }), 50);
+  }
+  // confere nome, restaurante, WhatsApp e e-mail; devolve o primeiro campo com erro
+  function conferirContato() {
+    const checks = [
+      ['fNome', v => v.trim().length > 1],
+      ['fLoja', v => v.trim().length > 1],
+      ['fZap', v => v.replace(/\D/g, '').length >= 10],
+      ['fMail', v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
+    ];
+    let first = null;
+    checks.forEach(([id, ok]) => {
+      const el = document.getElementById(id);
+      const bad = !ok(el.value);
+      el.setAttribute('aria-invalid', bad);
+      if (bad && !first) first = el;
+    });
+    return first;
+  }
+  document.getElementById('signContinuar').addEventListener('click', () => {
+    const erro = conferirContato();
+    if (erro) { erro.focus(); return; }
+    hhEvento('cadastro_passo2', {});
+    irParaPasso(2);
+  });
+  document.getElementById('signVoltar').addEventListener('click', () => irParaPasso(1));
   // "Como você quer começar?" muda o botão, o resumo e o título da confirmação
   const SIGN_TEXT = {
     teste:     { btn: 'Começar teste grátis', done: 'Seu teste está a caminho!' },
@@ -2915,9 +3037,9 @@
   };
   // adicionais: preço por mês em cada cobrança e em quais planos aparecem
   const ADIC = {
-    whatsapp: { nome: 'WhatsApp', m: 69.90, s: 62.90, a: 59.40, planos: ['Essencial'] },
-    tablet:   { nome: 'Tablet',   m: 39.90, s: 35.90, a: 33.90, planos: ['Essencial', 'Gourmet', 'Express', 'Enterprise'] },
-    totem:    { nome: 'Totem',    m: 59.90, s: 53.90, a: 50.90, planos: ['Essencial', 'Gourmet', 'Express', 'Enterprise'] }
+    whatsapp: { nome: 'WhatsApp', m: 69.90, s: 62.90, a: 59.40, planos: ['Essencial', 'Pro', 'Gourmet', 'Express'] },
+    tablet:   { nome: 'Tablet',   m: 39.90, s: 35.90, a: 33.90, planos: ['Essencial', 'Pro', 'Gourmet', 'Express', 'Enterprise'] },
+    totem:    { nome: 'Totem',    m: 59.90, s: 53.90, a: 50.90, planos: ['Essencial', 'Pro', 'Gourmet', 'Express', 'Enterprise'] }
   };
   const num = (v) => Number(String(v).replace(/\./g, '').replace(',', '.'));
   const brl = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -3029,7 +3151,8 @@
     setSheet(false);
     signForm.hidden = false;
     signDone.classList.remove('on');
-    if (plan) signForm.querySelector('input[name="plano"][value="' + plan + '"]').checked = true;
+    irParaPasso(1);
+    if (plan) signForm.elements.plano.value = plan;
     if (billing) signForm.querySelector('input[name="cobranca"][value="' + billing + '"]').checked = true;
     signForm.querySelector('input[name="inicio"][value="' + inicio + '"]').checked = true;
     updateSummary();
@@ -3055,26 +3178,17 @@
 
   signForm.addEventListener('submit', async e => {
     e.preventDefault();
-    const checks = [
-      ['fNome', v => v.trim().length > 1],
-      ['fLoja', v => v.trim().length > 1],
-      ['fZap', v => v.replace(/\D/g, '').length >= 10],
-      ['fMail', v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)],
-    ];
-    let first = null;
-    checks.forEach(([id, ok]) => {
-      const el = document.getElementById(id);
-      const bad = !ok(el.value);
-      el.setAttribute('aria-invalid', bad);
-      if (bad && !first) first = el;
-    });
+    // Enter no passo 1 = Continuar
+    if (!passo1.hidden) { document.getElementById('signContinuar').click(); return; }
+    let first = conferirContato();
+    if (first) { irParaPasso(1); setTimeout(() => first.focus(), 60); return; }
     const consent = document.getElementById('fConsent');
     document.getElementById('consentBox').classList.toggle('invalid', !consent.checked);
     if (!consent.checked && !first) first = consent;
     [['pickPlano', 'plano'], ['pickPedidos', 'pedidos']].forEach(([box, name]) => {
       const bad = !val(name);
       document.getElementById(box).classList.toggle('invalid', bad);
-      if (bad && !first) first = document.querySelector('#' + box + ' input');
+      if (bad && !first) first = document.querySelector('#' + box + ' select, #' + box + ' input');
     });
     if (first) { first.focus(); return; }
 

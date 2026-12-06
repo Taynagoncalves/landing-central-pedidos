@@ -357,6 +357,14 @@
     .trial.setup { background: #E9F9EF; color: #15803D; margin-top: 10px; }
     .trial .i { width: 18px; height: 18px; }
     .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .plans.p5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-inline: calc(50% - min(660px, 50vw - 24px)); }
+    .plans.p5 .plan { padding: 26px 18px 20px; }
+    .plans.p5 .price .val { font-size: 38px; }
+    .plan-tag.novo { background: #16A34A; }
+    .plans.p5 .ancora-ganho { white-space: normal; max-width: 100%; }
+    @media (max-width: 1320px) { .plans.p5 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; margin-inline: 0; } }
+    @media (max-width: 1040px) { .plans.p5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .plans.p5 { grid-template-columns: 1fr; } }
     .plan { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
     .plan.hl { border: 1.5px solid var(--brand); box-shadow: 0 24px 50px -24px rgba(255,85,0,.45); }
     .plan-tag { position: absolute; top: -12px; left: 22px; padding: 4px 10px; border-radius: 8px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 600; }
@@ -1843,8 +1851,9 @@
           <span>Comparar com o plano</span>
           <select id="cPlano">
             <option value="Essencial" data-preco="99.90">Essencial · R$ 99,90/mês</option>
-            <option value="Gourmet" data-preco="169.90" selected>Gourmet · R$ 169,90/mês</option>
-            <option value="Express" data-preco="169.90">Express · R$ 169,90/mês</option>
+            <option value="Gourmet" data-preco="119.90" selected>Gourmet · R$ 119,90/mês</option>
+            <option value="Express" data-preco="119.90">Express · R$ 119,90/mês</option>
+            <option value="Pro" data-preco="139.90">Pro · R$ 139,90/mês</option>
             <option value="Enterprise" data-preco="189.90">Enterprise · R$ 189,90/mês</option>
           </select>
         </label>
@@ -1861,7 +1870,7 @@
         </div>
         <div class="calc-linha bom">
           <span>Huga Huga <small id="cPlanoNome">Gourmet</small></span>
-          <b id="cNosso">R$ 169,90</b>
+          <b id="cNosso">R$ 119,90</b>
         </div>
         <div class="calc-economia">
           <small>Fica no seu bolso</small>
@@ -1891,7 +1900,7 @@
       <p class="pay-note">Os planos semestral e anual são pagos à vista no <b>cartão de crédito</b>, <b>PIX</b> ou <b>boleto</b>. Cancele quando quiser: devolvemos os meses não usados.</p>
     </div>
 
-    <div class="plans reveal">
+    <div class="plans p5 reveal">
       <div class="plan hl">
         <span class="plan-tag">Mais completo</span>
         <h3>Enterprise</h3>
@@ -1919,16 +1928,40 @@
       </div>
 
       <div class="plan">
-        <h3>Gourmet</h3>
-        <p class="plan-desc">Para restaurantes com salão, mesas com QR Code e garçom digital.</p>
-        <div class="price" data-m="169,90" data-a="144,90" data-y="1.738,80" data-s="300" data-sm="152,90" data-st="917,40" data-ss="102">
-          <div class="price-line"><span class="cur">R$</span><b class="val">169,90</b><span class="per">/mês</span></div>
-          <p class="price-sub">ou <b>R$ 144,90/mês</b> no anual<br>R$ 1.738,80 por ano</p>
-          <span class="save-chip">Economize até R$ 300 por ano</span>
+        <span class="plan-tag novo">Novo</span>
+        <h3>Pro</h3>
+        <p class="plan-desc">Salão e delivery completos: mesas com QR Code, garçom e entregador.</p>
+        <div class="price" data-m="139,90" data-a="118,90" data-y="1.426,80" data-s="252" data-sm="125,90" data-st="755,40" data-ss="84">
+          <div class="price-line"><span class="cur">R$</span><b class="val">139,90</b><span class="per">/mês</span></div>
+          <p class="price-sub">ou <b>R$ 118,90/mês</b> no anual<br>R$ 1.426,80 por ano</p>
+          <span class="save-chip">Economize até R$ 252 por ano</span>
         </div>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li><svg class="i"><use href="#i-check"/></svg>WhatsApp automático e bot</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
+        </ul>
+        <div class="plan-ctas">
+          <a href="#planos" data-plan="Pro" class="btn btn-line buy">Assinar o Pro</a>
+          <a href="#planos" class="link-trial" data-trial="Pro">Começar teste grátis</a>
+        </div>
+      </div>
+
+      <div class="plan">
+        <h3>Gourmet</h3>
+        <p class="plan-desc">Para restaurantes com salão, mesas com QR Code e garçom digital.</p>
+        <div class="price" data-m="119,90" data-a="101,90" data-y="1.222,80" data-s="216" data-sm="107,90" data-st="647,40" data-ss="72">
+          <div class="price-line"><span class="cur">R$</span><b class="val">119,90</b><span class="per">/mês</span></div>
+          <p class="price-sub">ou <b>R$ 101,90/mês</b> no anual<br>R$ 1.222,80 por ano</p>
+          <span class="save-chip">Economize até R$ 216 por ano</span>
+        </div>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
+        <ul class="mods">
+          <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
           <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
           <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
@@ -1942,14 +1975,15 @@
       <div class="plan">
         <h3>Express</h3>
         <p class="plan-desc">Para delivery com gestão de motoboys e controle de entregas.</p>
-        <div class="price" data-m="169,90" data-a="144,90" data-y="1.738,80" data-s="300" data-sm="152,90" data-st="917,40" data-ss="102">
-          <div class="price-line"><span class="cur">R$</span><b class="val">169,90</b><span class="per">/mês</span></div>
-          <p class="price-sub">ou <b>R$ 144,90/mês</b> no anual<br>R$ 1.738,80 por ano</p>
-          <span class="save-chip">Economize até R$ 300 por ano</span>
+        <div class="price" data-m="119,90" data-a="101,90" data-y="1.222,80" data-s="216" data-sm="107,90" data-st="647,40" data-ss="72">
+          <div class="price-line"><span class="cur">R$</span><b class="val">119,90</b><span class="per">/mês</span></div>
+          <p class="price-sub">ou <b>R$ 101,90/mês</b> no anual<br>R$ 1.222,80 por ano</p>
+          <span class="save-chip">Economize até R$ 216 por ano</span>
         </div>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li><svg class="i"><use href="#i-check"/></svg>WhatsApp automático e bot</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
           <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema de QR Code de mesa e garçom</li>
           <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
@@ -1968,7 +2002,7 @@
           <p class="price-sub">ou <b>R$ 84,90/mês</b> no anual<br>R$ 1.018,80 por ano</p>
           <span class="save-chip">Economize até R$ 180 por ano</span>
         </div>
-        <p class="plan-note"><b>Sem WhatsApp automático.</b> Quer notificações + bot 24h? Adicione por <b>+ R$ 69,90/mês</b>.</p>
+        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
           <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
@@ -1993,7 +2027,7 @@
       <ul class="addons-list">
       <li>
         <span class="addon-ico"><svg class="i"><use href="#i-chat"/></svg></span>
-        <span class="addon-txt"><b>WhatsApp automático e bot 24h</b><small>Para o plano Essencial</small></span>
+        <span class="addon-txt"><b>WhatsApp automático e bot 24h</b><small>Para qualquer plano · já incluso no Enterprise</small></span>
         <span class="addon-val" data-m="69,90" data-sm="62,90" data-a="59,40">+ R$ <b>69,90</b>/mês</span>
       </li>
       <li>
@@ -2330,8 +2364,9 @@
           <small>Delivery e salão</small>
           <div class="chips-pick">
             <label><input type="radio" name="plano" value="Enterprise" checked><span>Enterprise <small>R$ 189,90</small></span></label>
-            <label><input type="radio" name="plano" value="Gourmet"><span>Gourmet <small>R$ 169,90</small></span></label>
-            <label><input type="radio" name="plano" value="Express"><span>Express <small>R$ 169,90</small></span></label>
+            <label><input type="radio" name="plano" value="Pro"><span>Pro <small>R$ 139,90</small></span></label>
+            <label><input type="radio" name="plano" value="Gourmet"><span>Gourmet <small>R$ 119,90</small></span></label>
+            <label><input type="radio" name="plano" value="Express"><span>Express <small>R$ 119,90</small></span></label>
             <label><input type="radio" name="plano" value="Essencial"><span>Essencial <small>R$ 99,90</small></span></label>
           </div>
         </div>
@@ -2738,8 +2773,9 @@
   const signDone = document.getElementById('signDone');
   const PRICES = {
     Essencial:  { m: '99,90',  sm: '89,90',  st: '539,40',   a: '84,90',  y: '1.018,80' },
-    Gourmet:    { m: '169,90', sm: '152,90', st: '917,40',   a: '144,90', y: '1.738,80' },
-    Express:    { m: '169,90', sm: '152,90', st: '917,40',   a: '144,90', y: '1.738,80' },
+    Pro:        { m: '139,90', sm: '125,90', st: '755,40',   a: '118,90', y: '1.426,80' },
+    Gourmet:    { m: '119,90', sm: '107,90', st: '647,40',   a: '101,90', y: '1.222,80' },
+    Express:    { m: '119,90', sm: '107,90', st: '647,40',   a: '101,90', y: '1.222,80' },
     Enterprise: { m: '189,90', sm: '170,90', st: '1.025,40', a: '161,40', y: '1.936,80' },
     'Tablet':         { m: '79,90', sm: '71,90', st: '431,40', a: '67,90', y: '814,80' },
     'Totem':          { m: '99,90', sm: '89,90', st: '539,40', a: '84,90', y: '1.018,80' },
@@ -2753,9 +2789,9 @@
   };
   // adicionais: preço por mês em cada cobrança e em quais planos aparecem
   const ADIC = {
-    whatsapp: { nome: 'WhatsApp', m: 69.90, s: 62.90, a: 59.40, planos: ['Essencial'] },
-    tablet:   { nome: 'Tablet',   m: 39.90, s: 35.90, a: 33.90, planos: ['Essencial', 'Gourmet', 'Express', 'Enterprise'] },
-    totem:    { nome: 'Totem',    m: 59.90, s: 53.90, a: 50.90, planos: ['Essencial', 'Gourmet', 'Express', 'Enterprise'] }
+    whatsapp: { nome: 'WhatsApp', m: 69.90, s: 62.90, a: 59.40, planos: ['Essencial', 'Pro', 'Gourmet', 'Express'] },
+    tablet:   { nome: 'Tablet',   m: 39.90, s: 35.90, a: 33.90, planos: ['Essencial', 'Pro', 'Gourmet', 'Express', 'Enterprise'] },
+    totem:    { nome: 'Totem',    m: 59.90, s: 53.90, a: 50.90, planos: ['Essencial', 'Pro', 'Gourmet', 'Express', 'Enterprise'] }
   };
   const num = (v) => Number(String(v).replace(/\./g, '').replace(',', '.'));
   const brl = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
