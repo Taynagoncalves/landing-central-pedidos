@@ -565,12 +565,12 @@
     .field .err { display: none; margin: 5px 2px 0; font-size: 12.5px; color: #DC2626; }
     .field input[aria-invalid="true"] ~ .err { display: block; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .pick { margin: 18px 0 4px; border: 0; min-width: 0; }
-    .plano-grupo + .plano-grupo { margin-top: 12px; }
-    .plano-grupo > small { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .pick { margin: 24px 0 0; padding: 0; border: 0; min-width: 0; }
+    .plano-grupo + .plano-grupo { margin-top: 14px; }
+    .plano-grupo > small { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
     .pick-opc { margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
     .adic-pick { display: grid; gap: 8px; }
-    .adic-pick label { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; }
+    .adic-pick label { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; transition: border-color .15s, background .15s; }
     .adic-pick label[hidden] { display: none; }
     .adic-pick input { position: absolute; opacity: 0; pointer-events: none; }
     .adic-box { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line-2); display: grid; place-items: center; transition: all .15s; }
@@ -583,21 +583,41 @@
     .adic-txt small { display: block; font-size: 12.5px; color: var(--muted); }
     .adic-pick em { font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
     .adic-vazio { font-size: 13.5px; color: var(--muted); }
-    .pick legend { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
-    .chips-pick { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chips-pick label { cursor: pointer; }
+    .pick legend { display: block; width: 100%; padding: 0; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+    /* opções em grade: todas do mesmo tamanho, nome em cima e detalhe embaixo */
+    .chips-pick { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 8px; }
+    .chips-pick.c3 { --cols: 3; } .chips-pick.c4 { --cols: 4; } .chips-pick.c5 { --cols: 5; }
+    .chips-pick label { cursor: pointer; min-width: 0; }
     .chips-pick input { position: absolute; opacity: 0; pointer-events: none; }
-    .chips-pick span { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--ink-2); transition: all .15s; }
-    .chips-pick span small { font-size: 12px; color: var(--muted); font-weight: 500; }
-    .chips-pick input:checked + span { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-text); font-weight: 600; box-shadow: 0 0 0 3px rgba(255,85,0,.1); }
+    .chips-pick span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 100%; min-height: 46px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink-2); transition: border-color .15s, background .15s, color .15s; }
+    .chips-pick span:hover { border-color: var(--muted); }
+    .chips-pick span small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .chips-pick input:checked + span { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-text); box-shadow: inset 0 0 0 1px var(--brand); }
     .chips-pick input:checked + span small { color: var(--brand-text); }
     .chips-pick input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
     .pick-err { display: none; margin-top: 6px; font-size: 12.5px; color: #DC2626; }
     .pick.invalid .pick-err { display: block; }
-    .sign-total { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--subtle); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14.5px; color: var(--ink-2); }
-    .sign-total b { font-size: 20px; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
-    .sign-total small { display: block; font-size: 12.5px; color: var(--muted); }
-    .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+    .sign-resumo { margin-top: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--subtle); overflow: hidden; }
+    .sign-total { padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+    .sign-total b { font-size: 21px; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; text-align: right; }
+    .sign-total b s { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .sign-total small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    /* cupom de desconto */
+    .cupom { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13.5px; }
+    .cupom-link { color: var(--brand-text); font-weight: 600; }
+    .cupom-link:hover { text-decoration: underline; }
+    .cupom-campo { display: flex; gap: 8px; }
+    .cupom-campo[hidden], .cupom-ok[hidden], .cupom-link[hidden], .cupom-err[hidden] { display: none; }
+    .cupom-campo input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+    .cupom-campo input::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--muted); }
+    .cupom-campo input:focus { outline: none; border-color: var(--brand); }
+    .cupom-campo button { height: 42px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 14px; }
+    .cupom-campo button:disabled { opacity: .6; cursor: wait; }
+    .cupom-err { margin-top: 6px; font-size: 12.5px; color: #DC2626; }
+    .cupom-ok { display: flex; align-items: center; gap: 8px; color: #15803D; font-weight: 600; }
+    .cupom-ok b { padding: 2px 8px; border-radius: 6px; background: rgba(34,197,94,.14); letter-spacing: .04em; }
+    .cupom-ok button { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--muted); text-decoration: underline; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
     .consent input { width: 18px; height: 18px; margin-top: 1px; flex-shrink: 0; accent-color: var(--brand); }
     .consent a { color: var(--brand-text); font-weight: 600; text-decoration: underline; }
     .consent-err { display: none; margin-top: 6px; font-size: 12.5px; color: #DC2626; }
@@ -1289,6 +1309,8 @@
     .btn-line:hover { border-color: rgba(255,255,255,.3); background: #1B1B1E; }
     .billing .save, .save-chip, .trial.setup { background: rgba(34,197,94,.14); color: #4ADE80; }
     .contact .c-ico.g, .sign-done .ok-ico, .aval-ok-ico, .live-ico.g { background: rgba(34,197,94,.14); color: #4ADE80; }
+    .cupom-ok { color: #4ADE80; }
+    .cupom-err { color: #F87171; }
     .plan-note { background: rgba(255,85,0,.1); color: #FDBA74; }
     .mods li.off { color: #5C5C64; }
     .mods li.off .i, .n { color: #46464D; }
@@ -1438,7 +1460,8 @@
       background: rgba(245, 240, 235, .82); color: #111; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 8px 20px -12px rgba(0,0,0,.6);
     }
-    .ncel-app { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .ncel-app { width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; display: grid; place-items: center; overflow: hidden; padding: 3px; background: #fff; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .ncel-app img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .ncel-notif header { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #555; margin-bottom: 1px; }
     .ncel-notif header b { color: #333; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; font-size: 10.5px; }
     .ncel-notif strong { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.25; }
@@ -1827,19 +1850,19 @@
             <div class="ncel-hora"><small>terça-feira, 24 de novembro</small><strong>20:34</strong></div>
             <div class="ncel-pilha" aria-hidden="true">
               <div class="ncel-notif">
-                <span class="ncel-app">BP</span>
+                <span class="ncel-app"><img src="imagens/logo/favicon.png" alt="" width="34" height="34" loading="lazy"></span>
                 <div><header><b>Burger da Praça</b><span>agora</span></header><strong>Seu pedido chegou!</strong><p>O entregador está na porta.</p></div>
               </div>
               <div class="ncel-notif">
-                <span class="ncel-app">BP</span>
+                <span class="ncel-app"><img src="imagens/logo/favicon.png" alt="" width="34" height="34" loading="lazy"></span>
                 <div><header><b>Burger da Praça</b><span>4 min</span></header><strong>Pedido #1312 saiu para entrega</strong><p>O entregador já está a caminho.</p></div>
               </div>
               <div class="ncel-notif velha">
-                <span class="ncel-app">BP</span>
+                <span class="ncel-app"><img src="imagens/logo/favicon.png" alt="" width="34" height="34" loading="lazy"></span>
                 <div><header><b>Burger da Praça</b><span>12 min</span></header><strong>Pedido #1312 PRONTO!</strong><p>Já vai sair para entrega.</p></div>
               </div>
               <div class="ncel-notif velha">
-                <span class="ncel-app">BP</span>
+                <span class="ncel-app"><img src="imagens/logo/favicon.png" alt="" width="34" height="34" loading="lazy"></span>
                 <div><header><b>Burger da Praça</b><span>28 min</span></header><strong>Pedido #1312 em preparo</strong><p>A Burger da Praça já está preparando seu pedido.</p></div>
               </div>
             </div>
@@ -2445,7 +2468,7 @@
         <legend>Como você quer começar?</legend>
         <div class="chips-pick">
           <label><input type="radio" name="inicio" value="teste"><span>Teste grátis de 7 dias <small>sem cartão</small></span></label>
-          <label><input type="radio" name="inicio" value="contratar" checked><span>Assinar agora</span></label>
+          <label><input type="radio" name="inicio" value="contratar" checked><span>Assinar agora <small>ativação em 24h</small></span></label>
         </div>
       </fieldset>
 
@@ -2453,7 +2476,7 @@
         <legend>Plano</legend>
         <div class="plano-grupo">
           <small>Delivery e salão</small>
-          <div class="chips-pick">
+          <div class="chips-pick c4">
             <label><input type="radio" name="plano" value="Enterprise" checked><span>Enterprise <small>R$ 189,90</small></span></label>
             <label><input type="radio" name="plano" value="Gourmet"><span>Gourmet <small>R$ 169,90</small></span></label>
             <label><input type="radio" name="plano" value="Express"><span>Express <small>R$ 169,90</small></span></label>
@@ -2462,7 +2485,7 @@
         </div>
         <div class="plano-grupo">
           <small>Só autoatendimento</small>
-          <div class="chips-pick">
+          <div class="chips-pick c3">
             <label><input type="radio" name="plano" value="Tablet + Totem"><span>Tablet + Totem <small>R$ 149,90</small></span></label>
             <label><input type="radio" name="plano" value="Totem"><span>Totem <small>R$ 99,90</small></span></label>
             <label><input type="radio" name="plano" value="Tablet"><span>Tablet <small>R$ 79,90</small></span></label>
@@ -2483,8 +2506,8 @@
 
       <fieldset class="pick">
         <legend>Forma de cobrança</legend>
-        <div class="chips-pick">
-          <label><input type="radio" name="cobranca" value="Mensal" checked><span>Mensal</span></label>
+        <div class="chips-pick c3">
+          <label><input type="radio" name="cobranca" value="Mensal" checked><span>Mensal <small>sem fidelidade</small></span></label>
           <label><input type="radio" name="cobranca" value="Semestral"><span>Semestral <small>economize 10%</small></span></label>
           <label><input type="radio" name="cobranca" value="Anual"><span>Anual <small>economize 15%</small></span></label>
         </div>
@@ -2492,7 +2515,7 @@
 
       <fieldset class="pick" id="pickPedidos">
         <legend>Número de pedidos por dia</legend>
-        <div class="chips-pick">
+        <div class="chips-pick c5">
           <label><input type="radio" name="pedidos" value="Vai inaugurar"><span>Vai inaugurar</span></label>
           <label><input type="radio" name="pedidos" value="1 a 15"><span>1 a 15</span></label>
           <label><input type="radio" name="pedidos" value="16 a 30"><span>16 a 30</span></label>
@@ -2502,9 +2525,23 @@
         <p class="pick-err">Escolha uma opção.</p>
       </fieldset>
 
-      <div class="sign-total" aria-live="polite">
-        <span id="sumTxt">Plano Enterprise · mensal<small>7 dias grátis para testar</small></span>
-        <b id="sumVal">R$ 189,90/mês</b>
+      <div class="sign-resumo">
+        <div class="sign-total" aria-live="polite">
+          <span id="sumTxt">Plano Enterprise · mensal<small>7 dias grátis para testar</small></span>
+          <b id="sumVal">R$ 189,90/mês</b>
+        </div>
+        <div class="cupom">
+          <button type="button" class="cupom-link" id="cupomAbrir">Tem um cupom de desconto?</button>
+          <div class="cupom-campo" id="cupomCampo" hidden>
+            <input id="fCupom" maxlength="30" placeholder="Código do cupom" autocomplete="off" aria-label="Código do cupom">
+            <button type="button" id="cupomAplicar">Aplicar</button>
+          </div>
+          <p class="cupom-err" id="cupomErr" role="alert" hidden></p>
+          <div class="cupom-ok" id="cupomOk" hidden>
+            <span>Cupom <b id="cupomCodigo"></b> aplicado · <span id="cupomDesc"></span></span>
+            <button type="button" id="cupomRemover">remover</button>
+          </div>
+        </div>
       </div>
 
       <label class="consent" id="consentBox">
@@ -2905,17 +2942,87 @@
     document.getElementById('adicVazio').hidden = algum;
     document.getElementById('adicVazio').textContent = p === 'Tablet + Totem' ? 'Este plano já vem com tablet e totem.' : 'Para ter tablet e totem juntos, escolha o plano Tablet + Totem.';
     const marcados = adicionaisMarcados();
-    const porMes = num(k === 'a' ? pr.a : k === 's' ? pr.sm : pr.m) + marcados.reduce((t, a) => t + ADIC[a][k], 0);
+    const porMesCheio = num(k === 'a' ? pr.a : k === 's' ? pr.sm : pr.m) + marcados.reduce((t, a) => t + ADIC[a][k], 0);
+    const porMes = comCupom(porMesCheio);
     const nomes = 'Plano ' + p + marcados.map((a) => ' + ' + ADIC[a].nome).join('');
-    const preco = k === 'a' ? 'R$ ' + brl(porMes * 12) + ' por ano · cartão, PIX ou boleto'
-      : k === 's' ? 'R$ ' + brl(porMes * 6) + ' a cada 6 meses · cartão, PIX ou boleto' : 'R$ ' + brl(porMes) + '/mês';
+    // cupom só nos N primeiros meses: o resto do período sai pelo valor normal
+    const nCupom = cupomAtivo && cupomAtivo.duracao_meses && porMes < porMesCheio ? cupomAtivo.duracao_meses : null;
+    const periodo = k === 'a' ? 12 : k === 's' ? 6 : 1;
+    const totalPeriodo = porMesCheio * periodo - (porMesCheio - porMes) * (nCupom ? Math.min(nCupom, periodo) : periodo);
+    const depois = nCupom ? ' · desconto nos ' + (nCupom === 1 ? 'primeiro mês' : nCupom + ' primeiros meses') +
+      ', depois R$ ' + brl(porMesCheio * periodo) + (k === 'a' ? ' por ano' : k === 's' ? ' a cada 6 meses' : '/mês') : '';
+    const preco = k === 'a' ? 'R$ ' + brl(totalPeriodo) + ' por ano' + depois + ' · cartão, PIX ou boleto'
+      : k === 's' ? 'R$ ' + brl(totalPeriodo) + ' a cada 6 meses' + depois + ' · cartão, PIX ou boleto' : 'R$ ' + brl(porMes) + '/mês' + depois;
     document.getElementById('sumTxt').innerHTML = (ini === 'teste' ? 'Teste grátis · ' : '') + nomes + ' · ' + c.toLowerCase() +
       '<small>' + (ini === 'teste' ? '7 dias grátis, depois ' + preco : preco) + '</small>';
-    document.getElementById('sumVal').textContent = ini === 'teste' ? 'R$ 0 hoje' : 'R$ ' + brl(porMes) + '/mês';
+    document.getElementById('sumVal').innerHTML = ini === 'teste' ? 'R$ 0 hoje'
+      : (porMes < porMesCheio ? '<s>R$ ' + brl(porMesCheio) + '/mês</s>' : '') + 'R$ ' + brl(porMes) + '/mês';
     document.getElementById('signBtn').textContent = SIGN_TEXT[ini].btn;
     document.getElementById('doneTitle').textContent = SIGN_TEXT[ini].done;
   }
   signForm.addEventListener('change', updateSummary);
+
+  // ── Cupom de desconto (criado no Super Admin → Cupons) ──
+  // % ou R$ a menos por mês; o servidor confere de novo no envio
+  let cupomAtivo = null;
+  function comCupom(v) {
+    if (!cupomAtivo) return v;
+    const d = cupomAtivo.tipo === 'valor' ? cupomAtivo.valor : v * Math.min(100, cupomAtivo.valor) / 100;
+    return Math.max(0, Math.round((v - d) * 100) / 100);
+  }
+  const cupomEl = (id) => document.getElementById(id);
+  function mostrarCupom() {
+    cupomEl('cupomAbrir').hidden = !!cupomAtivo || !cupomEl('cupomCampo').hidden;
+    cupomEl('cupomOk').hidden = !cupomAtivo;
+    if (cupomAtivo) {
+      cupomEl('cupomCampo').hidden = true;
+      cupomEl('cupomCodigo').textContent = cupomAtivo.codigo;
+      cupomEl('cupomDesc').textContent = cupomAtivo.tipo === 'valor'
+        ? '- R$ ' + brl(cupomAtivo.valor) + ' por mês'
+        : cupomAtivo.valor.toLocaleString('pt-BR') + '% de desconto';
+      const n = cupomAtivo.duracao_meses;
+      if (n) cupomEl('cupomDesc').textContent += n === 1 ? ' no 1º mês' : ' nos ' + n + ' primeiros meses';
+    }
+    updateSummary();
+  }
+  cupomEl('cupomAbrir').addEventListener('click', () => {
+    cupomEl('cupomCampo').hidden = false;
+    mostrarCupom();
+    cupomEl('fCupom').focus();
+  });
+  async function aplicarCupom() {
+    const codigo = cupomEl('fCupom').value.trim();
+    const err = cupomEl('cupomErr');
+    err.hidden = true;
+    if (!codigo) { cupomEl('fCupom').focus(); return; }
+    const btn = cupomEl('cupomAplicar');
+    btn.disabled = true;
+    btn.textContent = '...';
+    try {
+      const res = await fetch('https://superadmin.hugahuga.com.br/api/cupons-site/validar', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.cupom) throw new Error(data.erro || 'Cupom inválido.');
+      cupomAtivo = data.cupom;
+      hhEvento('aplicou_cupom', { cupom: cupomAtivo.codigo });
+    } catch (e2) {
+      err.textContent = e2.message && e2.message !== 'Failed to fetch' ? e2.message : 'Não foi possível conferir o cupom agora.';
+      err.hidden = false;
+    }
+    btn.disabled = false;
+    btn.textContent = 'Aplicar';
+    mostrarCupom();
+  }
+  cupomEl('cupomAplicar').addEventListener('click', aplicarCupom);
+  cupomEl('fCupom').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupom(); } });
+  cupomEl('fCupom').addEventListener('input', () => { cupomEl('cupomErr').hidden = true; });
+  cupomEl('cupomRemover').addEventListener('click', () => {
+    cupomAtivo = null;
+    cupomEl('fCupom').value = '';
+    cupomEl('cupomCampo').hidden = false;
+    mostrarCupom();
+  });
 
   function openSign(plan, billing, inicio = 'contratar') {
     hhEvento(inicio === 'teste' ? 'abriu_teste_gratis' : 'abriu_assinatura', { plano: plan || '', cobranca: billing || '' });
@@ -2997,6 +3104,7 @@
           adicional_whatsapp: adicionaisMarcados().includes('whatsapp'),
           adicional_tablet: adicionaisMarcados().includes('tablet'),
           adicional_totem: adicionaisMarcados().includes('totem'),
+          cupom: cupomAtivo ? cupomAtivo.codigo : '',
           site_url: document.getElementById('fSiteUrl').value
         })
       });
