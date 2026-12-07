@@ -359,7 +359,13 @@
     .plans.p5 .plan { padding: 26px 18px 20px; }
     .plans.p5 .price .val { font-size: 38px; }
     .plan-tag.novo { background: #16A34A; }
-    .plans.p5 .ancora-ganho { white-space: normal; max-width: 100%; }
+    .plans.p5 .ancora-ganho { white-space: normal; max-width: 100%; padding: 0; background: none; box-shadow: none; color: var(--brand-text); font-size: 13px; }
+    .plans.p5 .plan-desc { min-height: 4.9em; font-size: 13.5px; }
+    .plans.p5 .price-sub { font-size: 12.5px; }
+    .plans.p5 .mods { gap: 9px; }
+    .plans.p5 .mods li { font-size: 13.5px; }
+    .plans.p5 .mods li.off { text-decoration: none; opacity: .38; }
+    .plans.p5 .mods li.off * { text-decoration: none; }
     @media (max-width: 1320px) { .plans.p5 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; margin-inline: 0; } }
     @media (max-width: 1040px) { .plans.p5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 680px) { .plans.p5 { grid-template-columns: 1fr; } }
@@ -1168,12 +1174,26 @@
     .dv { position: absolute; container-type: inline-size; transform-origin: 50% 50%; }
     .dv-in { position: relative; }
     .dv-brilho { position: absolute; left: -45%; right: -45%; top: -15%; bottom: -5%; z-index: -1; opacity: .55; pointer-events: none; background: radial-gradient(closest-side, rgba(255,85,0,.42), rgba(255,85,0,.12) 55%, transparent 100%); }
-    .dv-totem .dv-brilho { opacity: .9; }
+    .dv-fone .dv-brilho { opacity: .9; }
     .dv-sombra { position: absolute; left: -20%; right: -20%; bottom: -5cqw; height: 16cqw; z-index: -1; background: radial-gradient(closest-side, rgba(0,0,0,.9), transparent); }
     .vidro-reflexo { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.06) 32%, rgba(255,255,255,0) 32.2%, rgba(255,255,255,0) 100%); }
 
-    /* totem de chão */
-    .dv-totem { width: calc(var(--u) * 10.5); left: 11vw; bottom: -2vh; z-index: 5; }
+    /* celular com o site do cliente: o protagonista da cena (a câmera entra na tela dele) */
+    .dv-fone { width: calc(var(--u) * 9.6); left: 11vw; bottom: 3vh; z-index: 5; }
+    .fn-corpo { position: relative; padding: 3.6cqw; border-radius: 15cqw; background: linear-gradient(135deg, #6b6b73, #1d1d21 18%, #0b0b0c 50%, #26262b 82%, #77777f);
+      box-shadow: inset 0 0 0 1.3cqw #050506, inset 0 1px 0 rgba(255,255,255,.25), -2cqw 0 6cqw -2cqw rgba(255,110,40,.75), 0 30cqw 50cqw -18cqw rgba(0,0,0,.95); }
+    .fn-corpo::before, .fn-corpo::after { content: ""; position: absolute; left: -1cqw; width: 1.3cqw; border-radius: 1cqw 0 0 1cqw; background: linear-gradient(90deg, #3a3a40, #17171a); }
+    .fn-corpo::before { top: 22%; height: 7%; }
+    .fn-corpo::after { top: 32%; height: 11%; }
+    .fn-tela { position: relative; aspect-ratio: 738 / 1600; border-radius: 12cqw; overflow: hidden; background: #fff; }
+    .fn-tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .fn-tela img + img { clip-path: inset(100% 0% 0% 0%); }
+    .fn-ilha { position: absolute; top: 2.4cqw; left: 50%; z-index: 3; width: 28cqw; height: 8cqw; margin-left: -14cqw; border-radius: 6cqw; background: #000; }
+    .fn-escuro { position: absolute; inset: 0; z-index: 2; background: #0B0B0C; opacity: 0; }
+    .fn-toque { position: absolute; left: 0; top: 0; z-index: 4; width: 16cqw; height: 16cqw; margin: -8cqw 0 0 -8cqw; border-radius: 50%; background: rgba(255,255,255,.35); box-shadow: 0 0 0 1cqw rgba(255,255,255,.8), 0 0 0 4cqw rgba(255,85,0,.28); opacity: 0; }
+
+    /* totem de chão (aparece junto com a mesa e o QR Code) */
+    .dv-totem { width: calc(var(--u) * 5.8); left: calc(48vw + var(--u) * 40.5); bottom: -1vh; z-index: 4; }
     .tt-corpo { position: relative; padding: 10cqw 5.5cqw 6cqw; border-radius: 10cqw 10cqw 6cqw 6cqw;
       background: linear-gradient(90deg, #0d0d0f 0%, #2d2d33 5%, #1a1a1e 16%, #121214 55%, #222227 90%, #39393f 96%, #0c0c0e 100%);
       box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 .5cqw rgba(255,255,255,.035), -1.5cqw 0 4cqw -1.5cqw rgba(255,110,40,.7), 0 30cqw 50cqw -18cqw rgba(0,0,0,.95); }
@@ -1229,12 +1249,6 @@
     .tb-haste { display: block; width: 4cqw; height: 13cqw; margin: -1cqw auto 0; border-radius: 1cqw; background: linear-gradient(90deg, #121214, #5a5a62 45%, #26262b 72%, #0c0c0e); }
     .tb-pe { display: block; width: 34%; height: 4.4cqw; margin: -1.8cqw auto 0; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, #4a4a52, #161618 62%, #060607); box-shadow: 0 3cqw 5cqw -1cqw rgba(0,0,0,.9); }
 
-    /* celular com o app do cliente */
-    .dv-celular { width: calc(var(--u) * 5.6); left: calc(48vw + var(--u) * 43.5); bottom: 4vh; z-index: 4; }
-    .cl-corpo { position: relative; padding: 3.4cqw; border-radius: 16cqw; background: linear-gradient(135deg, #6b6b73, #1d1d21 18%, #0b0b0c 50%, #26262b 82%, #77777f); box-shadow: inset 0 0 0 1.4cqw #050506, -2.5cqw 0 7cqw -2.5cqw rgba(255,100,30,.65), 0 12cqw 20cqw -6cqw rgba(0,0,0,.95); transform: rotate(6deg); }
-    .cl-tela { position: relative; aspect-ratio: 738 / 1600; border-radius: 13cqw; overflow: hidden; background: #fff; }
-    .cl-tela img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .cl-ilha { position: absolute; top: 2.8cqw; left: 50%; z-index: 2; width: 30cqw; height: 8.5cqw; margin-left: -15cqw; border-radius: 6cqw; background: #000; }
 
     /* plaquinha de acrílico com o QR Code da mesa */
     .dv-qr { width: calc(var(--u) * 5.4); left: calc(48vw - var(--u) * 23); bottom: 2.5vh; z-index: 4; }
@@ -1296,11 +1310,11 @@
       .cine-texto h1 { max-width: none; font-size: min(10.6vw, 6.6vh); line-height: .98; }
       .cine-texto .lead { font-size: 15px; line-height: 1.5; }
       .cine-texto .trust { flex-direction: row; justify-content: center; gap: 4px 14px; font-size: 12.5px; }
-      .dv-totem { width: 17vw; left: 3vw; bottom: -3vh; }
+      .dv-fone { width: 15vw; left: 3vw; bottom: 3vh; }
+      .dv-totem { width: 10vw; left: 88vw; bottom: -2vh; }
       .dv-monitor { width: 52vw; left: 24vw; bottom: 5.5vh; }
       .dv-impressora { width: 12vw; left: 66vw; bottom: 4vh; }
       .dv-tablet { width: 27vw; left: 70vw; bottom: 12vh; }
-      .dv-celular { width: 9vw; left: 88vw; bottom: 3vh; }
       .dv-qr { width: 9.5vw; left: 17vw; bottom: 1.5vh; }
       .mn-hud { right: 2cqw; top: auto; bottom: 6%; grid-auto-flow: column; }
       .lg-pediu { top: 12vh; margin-top: 0; font-size: 29vw; }
@@ -1647,17 +1661,28 @@
 
     <!-- aparelhos (a posição de cada um aqui é a da cena final) -->
     <div class="cine-mundo" aria-hidden="true">
+      <!-- celular com o site do cliente: cardápio → produto → carrinho → finalizar → acompanhar -->
+      <div class="dv dv-fone"><div class="dv-in">
+        <span class="dv-brilho"></span><span class="dv-sombra"></span>
+        <div class="fn-corpo">
+          <div class="fn-tela">
+            <img src="imagens/cliente/temaclaro/telahome.webp" alt="" width="738" height="1600">
+            <img src="imagens/cliente/temaclaro/teladetalhes.jpeg" alt="" width="738" height="1600" loading="lazy">
+            <img src="imagens/cliente/temaclaro/telacarrinho.jpeg" alt="" width="738" height="1600" loading="lazy">
+            <img src="imagens/cliente/temaclaro/telafinalizar.jpeg" alt="" width="738" height="1600" loading="lazy">
+            <img src="imagens/cliente/temaclaro/confirmacaodopedido.jpeg" alt="" width="738" height="1600" loading="lazy">
+            <span class="fn-ilha"></span><span class="fn-escuro"></span><span class="fn-toque"></span><span class="vidro-reflexo"></span>
+          </div>
+        </div>
+      </div></div>
+
       <div class="dv dv-totem"><div class="dv-in">
         <span class="dv-brilho"></span><span class="dv-sombra"></span>
         <div class="tt-corpo">
           <span class="tt-luz"></span>
           <div class="tt-tela">
-            <img src="imagens/autoatendimento/totem-boas-vindas.webp" alt="" width="720" height="1275">
-            <img src="imagens/autoatendimento/totem-onde-comer.webp" alt="" width="720" height="1277" loading="lazy">
-            <img src="imagens/autoatendimento/totem-cardapio-itens.webp" alt="" width="720" height="1290" loading="lazy">
-            <img src="imagens/autoatendimento/totem-produto.webp" alt="" width="720" height="1290" loading="lazy">
-            <img src="imagens/autoatendimento/totem-pagamento.webp" alt="" width="720" height="1281" loading="lazy">
-            <span class="tt-escuro"></span><span class="tt-toque"></span><span class="vidro-reflexo"></span>
+            <img src="imagens/autoatendimento/totem-boas-vindas.webp" alt="" width="720" height="1275" loading="lazy">
+            <span class="vidro-reflexo"></span>
           </div>
           <div class="tt-modulo"><span class="tt-leitor"></span><span class="tt-fenda"></span></div>
         </div>
@@ -1668,7 +1693,7 @@
         <span class="dv-brilho"></span><span class="dv-sombra"></span>
         <div class="mn-tela">
           <div class="mn-vidro"><img src="imagens/admin/telaadmin.webp" alt="" width="1600" height="798" loading="lazy"><span class="mn-flash"></span><span class="vidro-reflexo"></span></div>
-          <div class="mn-aviso"><i></i>Novo pedido <b>#1291</b> <small>· Totem · R$ 48,00</small></div>
+          <div class="mn-aviso"><i></i>Novo pedido <b>#1291</b> <small>· Delivery · R$ 48,00</small></div>
           <div class="mn-hud"><span><small>Pedidos hoje</small><b data-conta="73">73</b></span><span><small>Faturamento</small><b data-conta="3266" data-moeda>R$ 3.266</b></span></div>
         </div>
         <span class="mn-pe"></span><span class="mn-base"></span>
@@ -1677,8 +1702,8 @@
       <div class="dv dv-impressora"><div class="dv-in">
         <span class="dv-brilho"></span><span class="dv-sombra"></span>
         <div class="im-papel"><div class="im-cupom">
-          <b>PEDIDO #1291</b><span>Totem · 19:42</span><i></i>
-          <span class="l"><em>1x X-Burguer</em><em>28,00</em></span><span class="l"><em>1x Batata</em><em>12,00</em></span><span class="l"><em>1x Refri</em><em>8,00</em></span>
+          <b>PEDIDO #1291</b><span>Delivery · 19:42</span><i></i>
+          <span class="l"><em>2x Dogão Trad.</em><em>28,00</em></span><span class="l"><em>1x Batata</em><em>12,00</em></span><span class="l"><em>1x Refri</em><em>8,00</em></span>
           <i></i><span class="l"><b>TOTAL</b><b>R$ 48,00</b></span><small>✓ PAGO NO PIX</small>
         </div></div>
         <div class="im-corpo"><span class="im-fenda"></span><span class="im-botao"></span><span class="im-led"></span></div>
@@ -1690,10 +1715,6 @@
         <span class="tb-haste"></span><span class="tb-pe"></span>
       </div></div>
 
-      <div class="dv dv-celular"><div class="dv-in">
-        <span class="dv-brilho"></span><span class="dv-sombra"></span>
-        <div class="cl-corpo"><div class="cl-tela"><span class="cl-ilha"></span><img src="imagens/cliente/temaclaro/telahome.webp" alt="" width="738" height="1600" loading="lazy"><span class="vidro-reflexo"></span></div></div>
-      </div></div>
 
       <div class="dv dv-qr"><div class="dv-in">
         <span class="dv-sombra"></span>
@@ -1705,16 +1726,16 @@
     <!-- o pedido que atravessa a tela -->
     <div class="cine-cartao" aria-hidden="true">
       <div class="ct-topo"><b>#1291</b><span class="ct-pago">✓ Pago no Pix</span></div>
-      <p class="ct-itens">X-Burguer, Batata, Refri</p>
-      <div class="ct-rodape"><span>Totem · agora</span><b>R$ 48,00</b></div>
+      <p class="ct-itens">2x Dogão Tradicional, Batata, Refri</p>
+      <div class="ct-rodape"><span>Delivery · agora</span><b>R$ 48,00</b></div>
     </div>
 
     <!-- legendas na frente dos aparelhos -->
     <div class="cine-lg cine-lg-frente" aria-hidden="true">
-      <p class="lg lg-passo"><span class="m"><span>Toca.</span></span></p>
-      <p class="lg lg-passo"><span class="m"><span><em>Escolhe.</em></span></span></p>
-      <p class="lg lg-passo"><span class="m"><span>Personaliza.</span></span></p>
-      <p class="lg lg-passo"><span class="m"><span><em>Paga.</em></span></span></p>
+      <p class="lg lg-passo"><span class="m"><span>Escolhe.</span></span></p>
+      <p class="lg lg-passo"><span class="m"><span><em>Personaliza.</em></span></span></p>
+      <p class="lg lg-passo"><span class="m"><span>Paga.</span></span></p>
+      <p class="lg lg-passo"><span class="m"><span><em>Acompanha.</em></span></span></p>
       <p class="lg lg-onde"><span><span class="m"><span>Na</span></span> <span class="m"><span><em>mesa.</em></span></span></span><span><span class="m"><span>No</span></span> <span class="m"><span><em>celular.</em></span></span></span><span><span class="m"><span>No</span></span> <span class="m"><span><em>totem.</em></span></span></span></p>
       <p class="lg lg-painel"><span class="m"><span>No</span></span> <span class="m"><span>painel,</span></span> <span class="m"><span><em>na</em></span></span> <span class="m"><span><em>hora.</em></span></span></p>
       <p class="lg lg-cozinha"><span><span class="m"><span>Direto</span></span> <span class="m"><span>na</span></span></span><span><span class="m"><span><em>cozinha.</em></span></span></span></p>
@@ -2097,9 +2118,9 @@
         </div>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li><svg class="i"><use href="#i-check"/></svg>WhatsApp automático e bot</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
+          <li><svg class="i"><use href="#i-check"/></svg>WhatsApp e bot 24h</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Mesas, QR Code e garçom</li>
+          <li><svg class="i"><use href="#i-check"/></svg>App do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte prioritário</li>
         </ul>
         <div class="plan-ctas">
@@ -2117,12 +2138,11 @@
           <p class="price-sub">ou <b>R$ 118,90/mês</b> no anual<br>R$ 1.426,80 por ano</p>
           <span class="save-chip">Economize até R$ 252 por ano</span>
         </div>
-        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp e bot 24h</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Mesas, QR Code e garçom</li>
+          <li><svg class="i"><use href="#i-check"/></svg>App do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
         </ul>
         <div class="plan-ctas">
@@ -2139,12 +2159,11 @@
           <p class="price-sub">ou <b>R$ 101,90/mês</b> no anual<br>R$ 1.222,80 por ano</p>
           <span class="save-chip">Economize até R$ 216 por ano</span>
         </div>
-        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sistema de QR Code de mesa e garçom</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema do entregador</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp e bot 24h</li>
+          <li><svg class="i"><use href="#i-check"/></svg>Mesas, QR Code e garçom</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>App do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
         </ul>
         <div class="plan-ctas">
@@ -2161,12 +2180,11 @@
           <p class="price-sub">ou <b>R$ 101,90/mês</b> no anual<br>R$ 1.222,80 por ano</p>
           <span class="save-chip">Economize até R$ 216 por ano</span>
         </div>
-        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema de QR Code de mesa e garçom</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sistema do entregador</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp e bot 24h</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Mesas, QR Code e garçom</li>
+          <li><svg class="i"><use href="#i-check"/></svg>App do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
         </ul>
         <div class="plan-ctas">
@@ -2183,12 +2201,11 @@
           <p class="price-sub">ou <b>R$ 84,90/mês</b> no anual<br>R$ 1.018,80 por ano</p>
           <span class="save-chip">Economize até R$ 180 por ano</span>
         </div>
-        <p class="plan-note"><b>Sem WhatsApp automático.</b> Adicione por <b>+ R$ 69,90/mês</b>.</p>
         <ul class="mods">
           <li><svg class="i"><use href="#i-check"/></svg>Recursos básicos</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp automático e bot</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema de QR Code de mesa e garçom</li>
-          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Sistema do entregador</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>WhatsApp e bot 24h</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>Mesas, QR Code e garçom</li>
+          <li class="off"><svg class="i"><use href="#i-minus"/></svg><span class="sr-only">Não incluso: </span>App do entregador</li>
           <li><svg class="i"><use href="#i-check"/></svg>Suporte dedicado</li>
         </ul>
         <div class="plan-ctas">
@@ -2958,7 +2975,7 @@
         ? '<s>R$ ' + p.dataset.m + '/mês</s> no mensal<br><b>R$ ' + p.dataset.y + '</b> por ano, à vista no cartão de crédito, PIX ou boleto'
         : b === 's'
         ? '<s>R$ ' + p.dataset.m + '/mês</s> no mensal<br><b>R$ ' + p.dataset.st + '</b> a cada 6 meses, à vista no cartão de crédito, PIX ou boleto'
-        : 'ou <b>R$ ' + p.dataset.sm + '/mês</b> no semestral<br>ou <b>R$ ' + p.dataset.a + '/mês</b> no anual';
+        : 'ou <b>R$ ' + p.dataset.a + '/mês</b> no anual';
       p.querySelector('.save-chip').textContent = b === 'a'
         ? 'Você economiza R$ ' + p.dataset.s + ' por ano'
         : b === 's'
@@ -3530,7 +3547,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // ── geometria das cenas: x/y = centro do aparelho em fração do palco; w/h = largura/altura em fração do palco ──
   var GEO = {
     desk: {
-      t1: { x: .5, y: .56, h: .8 }, t1b: { x: .5, y: .53, h: .86 },
+      t1: { x: .5, y: .54, h: .72 }, t1b: { x: .5, y: .52, h: .78 },
       zoom: { x: .68, y: .5, h: .86 },
       tb: { x: .7, y: .42, w: .42 }, tb2: { x: .65, y: .43, w: .44 }, tbOut: { x: -.35, y: .43, w: .44 },
       cl: { x: .92, y: .63, h: .5 }, cl2: { x: .86, y: .62, h: .52 }, clOut: { x: -.15, y: .62, h: .52 },
@@ -3552,8 +3569,9 @@ document.addEventListener('DOMContentLoaded', function () {
       mon2: { x: .5, y: .33, w: .96, a: .22 }, imp2: { x: .5, y: .68, w: .46 }
     }
   };
-  // onde o "dedo" toca em cada tela do totem (fração da tela)
-  var TOQUES = [[.5, .935], [.26, .58], [.375, .764], [.6, .975], [.27, .55]];
+  // onde o "dedo" toca em cada tela do site do cliente (fração da tela):
+  // + do produto no cardápio, "Adicionar ao carrinho", "Finalizar pedido", "Escolha como pagar", pedido recebido
+  var TOQUES = [[.935, .655], [.5, .88], [.5, .955], [.62, .923], [.84, .245]];
 
   // ── apresentação automática: no 1º gesto para baixo no topo, a página rola sozinha cena a cena.
   //    Qualquer gesto da pessoa (rodinha, toque, teclado, clique) devolve o controle na hora. ──
@@ -3646,11 +3664,12 @@ document.addEventListener('DOMContentLoaded', function () {
   function montar(cel) {
     var C = cel ? GEO.cel : GEO.desk;
     var texto = $('.cine-texto'), badge = texto.querySelector('.badge'), h1 = texto.querySelector('h1'), lead = texto.querySelector('.lead'), ctas = texto.querySelector('.hero-ctas'), trust = texto.querySelector('.trust');
-    var totem = $('.dv-totem'), totemIn = totem.querySelector('.dv-in'), totemBrilho = totem.querySelector('.dv-brilho');
+    // "totem" aqui é o aparelho protagonista: o celular com o site do cliente
+    var totem = $('.dv-fone'), totemIn = totem.querySelector('.dv-in'), totemBrilho = totem.querySelector('.dv-brilho');
     var monitor = $('.dv-monitor'), vidro = $('.mn-vidro'), aviso = $('.mn-aviso'), flash = $('.mn-flash'), hud = $('.mn-hud'), monBrilho = monitor.querySelector('.dv-brilho'), nums = $$('[data-conta]');
     var imp = $('.dv-impressora'), cupom = $('.im-cupom');
-    var tablet = $('.dv-tablet'), celular = $('.dv-celular'), qr = $('.dv-qr');
-    var tela = $('.tt-tela'), telas = $$('.tt-tela img'), escuro = $('.tt-escuro'), toque = $('.tt-toque');
+    var tablet = $('.dv-tablet'), celular = $('.dv-totem'), qr = $('.dv-qr');
+    var tela = $('.fn-tela'), telas = $$('.fn-tela img'), escuro = $('.fn-escuro'), toque = $('.fn-toque');
     var cartao = $('.cine-cartao'), dica = $('.cine-dica'), dicaIn = dica.firstElementChild;
     var pediu = $('.lg-pediu'), passos = $$('.lg-passo'), onde = $('.lg-onde'), linhasOnde = $$('.lg-onde > span'), painel = $('.lg-painel'), cozinha = $('.lg-cozinha');
     var corte = mascarar(h1);
@@ -3690,7 +3709,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function circ(r) { return 'circle(' + r + '% at ' + cx + '% ' + cy + '%)'; }
     function letras(el) { return el.querySelectorAll('.m > span'); }
 
-    // estado inicial: só o totem e o "PEDIU." em cena; o resto entra pela rolagem
+    // estado inicial: só o celular e o "PEDIU." em cena; o resto entra pela rolagem
     var legendas = [].concat(passos, [onde, painel, cozinha]);
     gsap.set(legendas.map(letras).reduce(function (a, l) { return a.concat(Array.prototype.slice.call(l)); }, []), { yPercent: 115 });
     gsap.set(legendas.concat(pediu), { visibility: 'visible' });
@@ -3722,12 +3741,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function entra(el, t, dur) { T.to(letras(el), { yPercent: 0, duration: 1.5, stagger: .22, ease: 'power3.out' }, t).fromTo(el, { y: 40 }, { y: -40, duration: dur || 5, ease: 'none', immediateRender: false }, t); }
     function sai(el, t) { T.to(letras(el), { yPercent: -115, duration: 1.2, stagger: .1, ease: 'power2.in' }, t); }
 
-    // 1 · abertura: "PEDIU." gigante e o totem saindo da escuridão (0–10)
+    // 1 · abertura: "PEDIU." gigante e o celular saindo da escuridão (0–10)
     T.fromTo(totem, pose(totem, C.t1), pose(totem, C.t1b, { duration: 10, ease: 'none' }), 0)
       .to(pediu, { yPercent: -14, duration: 10, ease: 'none' }, 0)
       .to(dica, { autoAlpha: 0, duration: 2.5 }, 0);
 
-    // 2 · a câmera entra na tela do totem e o cliente monta o pedido (10–31)
+    // 2 · a câmera entra na tela do celular e o cliente faz o pedido pelo site (10–31)
     T.to(totem, foco(C.zoom, { duration: 4.2, ease: 'power3.inOut' }), 10)
       .to(pediu, { scale: 1.5, autoAlpha: 0, duration: 3.6, ease: 'power2.in' }, 10);
     var inicio = [14.4, 18.4, 22.4, 26.4, 29.4];
