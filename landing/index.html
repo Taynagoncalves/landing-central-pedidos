@@ -3680,7 +3680,10 @@ document.addEventListener('DOMContentLoaded', function () {
       var o = {
         x: function () { var b = caixa(el); return c.x * W() - (b.x + b.w / 2); },
         y: function () { var b = caixa(el); return c.y * H() - (b.y + b.h / 2); },
-        scale: function () { var b = caixa(el); return c.w ? c.w * W() / b.w : c.h ? c.h * H() / b.h : 1; }
+        scale: function () { var b = caixa(el); return c.w ? c.w * W() / b.w : c.h ? c.h * H() / b.h : 1; },
+        // o celular cresce muitas vezes: em 2D o navegador redesenha a tela nítida no tamanho grande
+        // (em 3D ele só estica a imagem pequena e fica borrado, principalmente no celular)
+        force3D: el === totem ? false : 'auto'
       };
       for (var k in extra) o[k] = extra[k];
       return o;
@@ -3693,7 +3696,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var dx = (t.x + t.w / 2) - (b.x + b.w / 2), dy = (t.y + t.h / 2) - (b.y + b.h / 2);
         return { s: s, x: c.x * W() - (b.x + b.w / 2) - dx * s, y: c.y * H() - (b.y + b.h / 2) - dy * s };
       }
-      var o = { x: function () { return calc().x; }, y: function () { return calc().y; }, scale: function () { return calc().s; } };
+      var o = { x: function () { return calc().x; }, y: function () { return calc().y; }, scale: function () { return calc().s; }, force3D: false };
       for (var k in extra) o[k] = extra[k];
       return o;
     }
@@ -3800,10 +3803,10 @@ document.addEventListener('DOMContentLoaded', function () {
     entra(cozinha, 73.4, 9.5); sai(cozinha, 81.8);
 
     // 6 · a câmera se afasta: todos os aparelhos juntos, e entram o título, o texto e os botões (83–100)
-    T.set(totem, { clipPath: circ(150), autoAlpha: 0, x: 0, y: 40, scale: 1.2 }, 83)
+    T.set(totem, { clipPath: circ(150), autoAlpha: 0, x: 0, y: 40, scale: 1.2, force3D: false }, 83)
       .set(telas.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' }, 83)
       .set(escuro, { opacity: 0 }, 83)
-      .to(totem, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 7, ease: 'power3.out' }, 83.4)
+      .to(totem, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 7, ease: 'power3.out', force3D: false }, 83.4)
       .to(monitor, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 7, ease: 'power3.inOut' }, 83)
       .to(imp, { x: 0, y: 0, scale: 1, duration: 7, ease: 'power3.inOut' }, 83)
       .to(monBrilho, { opacity: .55, duration: 4 }, 83)
